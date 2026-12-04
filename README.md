@@ -173,16 +173,26 @@ Accepted password for msfadmin from 192.168.56.10 ...
 ​```
 Muitas falhas seguidas, do mesmo IP, terminando em um sucesso é assim que um ataque de força bruta é identificado, e é justamente esse padrão que alimenta defesas automáticas como o fail2ban.
 
----
-
 # Aprendizados e Reflexões
 
-Nessa disciplina aprendi o quão fácil é o acesso quando se usa senhas fracas e sistemas acessiveis na web, com isso, um atacante poderia ter acesso informações sensiveis a uma empresa ou reunir informações para um possivel phishing.
-Isso me mostrou o quanto as tecnologias estão avançadas a ponto de alguem conseguir rodar diversas senhas automaticamente, forçando acesso e roubando dados ou destruindo redes.
-atraves de uma unica senha, todo um sistema de redes de uma empresa pode ser prejudicado e isso pode literalmente falir uma organização e até colocar outras pessoas em perigos.
-é importante sempre manter atualizados proxys, firewall e pentests, na medida que os atacantes vão evoluindo no ataque, a defesa, o blueteam também precisa avançar para impedir.
+Com este projeto, aprendi na prática o quão fácil é obter acesso a um sistema quando
+ele combina senhas fracas com serviços expostos na internet. Bastou isso para que um
+atacante conseguisse entrar e chegar a informações sensíveis de uma empresa, dados
+que, além do prejuízo direto, podem alimentar golpes maiores, como campanhas de phishing.
 
-esse modulo foi muito importante para mostrar o cuidado que precisamos er ao criar e guardar nossas senhas.
+Também me impressionou a maturidade das ferramentas: com o Medusa, é possível testar
+dezenas de senhas automaticamente em segundos, forçando o acesso. E vi, na etapa de
+pós-exploração, algo que me marcou — uma única senha fraca, reutilizada em outro sistema,
+foi suficiente para comprometer um segundo servidor. Numa rede corporativa real, uma
+brecha dessas pode escalar rápido, causar vazamento de dados e até inviabilizar uma
+organização, colocando clientes e pessoas em risco.
+
+Por isso, a defesa não pode ser estática. Manter firewalls, proxies e políticas sempre
+atualizados e realizar pentests periódicos é essencial: à medida que os atacantes
+(red team) evoluem, a defesa (blue team) precisa evoluir junto. No fim, este módulo
+reforçou algo simples e poderoso — o cuidado ao criar e guardar nossas senhas é a
+primeira linha de proteção de qualquer organização.
+
 
 ## 📚 Referências
 
