@@ -74,6 +74,8 @@ enum4linux 192.168.56.101
 
 Retornou os usuários `administrator`, `suporte`, `gerson` e `svc_backup`. Essa é a "enumeração de usuários" que fortalece o ataque: já sei contra quais nomes testar senhas.
 
+![Varredura Nmap](images/01-nmap-scan.png)
+![Enumeração de usuários](images/02-enum4linux-usuarios.png)
 
 # Ataques de Força Bruta com Medusa
 
@@ -94,6 +96,8 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 > O parâmetro `-f` manda o Medusa parar na primeira senha válida e por isso ele encerrou assim que achou.
 
+![Força bruta FTP com Medusa](images/03-medusa-ftp.png)
+
 # SMB (porta 445)
 
 ​bash
@@ -107,6 +111,8 @@ ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: administrator Password: passwo
 
 aqui eu não usei o `-f`. O Medusa achou a senha na 3ª tentativa, mas **continuou testando as 5 restantes** até o fim da lista. Comparando com o FTP.
 
+![Força bruta SMB com Medusa](images/04-medusa-smb.png)
+
 # Formulário Web de Login (no lugar do DVWA)
 
 Para o cenário web, montei uma wordlist a partir das próprias palavras do site e ataquei o formulário de login. Formulários HTTP se atacam melhor com o Hydra, que tem um módulo próprio para POST:
@@ -118,7 +124,7 @@ hydra -l admin -P custom.txt 192.168.56.103 http-post-form "/login.php:user=^USE
 Resultado:
 ​
 [80][http-post-form] host: 192.168.56.103   login: admin   password: planalto
-​
+​![Força bruta no login web com Hydra](images/05-hydra-web.png)
 
 # Validação de Acesso
 
@@ -173,6 +179,8 @@ Failed password for msfadmin from 192.168.56.10 ...
 Accepted password for msfadmin from 192.168.56.10 ...
 ​```
 Muitas falhas seguidas, do mesmo IP, terminando em um sucesso é assim que um ataque de força bruta é identificado, e é justamente esse padrão que alimenta defesas automáticas como o fail2ban.
+
+![Evidência no auth.log](images/06-authlog-evidencia.png)
 
 # Aprendizados e Reflexões
 
