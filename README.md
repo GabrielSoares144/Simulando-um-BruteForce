@@ -90,7 +90,7 @@ Resultado:
 ​
 ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS]
 ​
-✅ Credencial encontrada: msfadmin : msfadmin
+ Credencial encontrada: msfadmin : msfadmin
 
 > O parâmetro `-f` manda o Medusa parar na primeira senha válida e por isso ele encerrou assim que achou.
 
@@ -103,7 +103,7 @@ Resultado:
 ​
 ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: administrator Password: password [SUCCESS]
 ​```
-✅ Credencial encontrada:`administrator : password`
+ Credencial encontrada:`administrator : password`
 
 aqui eu não usei o `-f`. O Medusa achou a senha na 3ª tentativa, mas **continuou testando as 5 restantes** até o fim da lista. Comparando com o FTP.
 
@@ -183,7 +183,7 @@ que, além do prejuízo direto, podem alimentar golpes maiores, como campanhas d
 
 Também me impressionou a maturidade das ferramentas: com o Medusa, é possível testar
 dezenas de senhas automaticamente em segundos, forçando o acesso. E vi, na etapa de
-pós-exploração, algo que me marcou — uma única senha fraca, reutilizada em outro sistema,
+pós-exploração, algo que me marcou uma única senha fraca, reutilizada em outro sistema,
 foi suficiente para comprometer um segundo servidor. Numa rede corporativa real, uma
 brecha dessas pode escalar rápido, causar vazamento de dados e até inviabilizar uma
 organização, colocando clientes e pessoas em risco.
@@ -195,7 +195,7 @@ reforçou algo simples e poderoso — o cuidado ao criar e guardar nossas senhas
 primeira linha de proteção de qualquer organização.
 
 
-## 📚 Referências
+##  Referências
 
 - [Kali Linux — Site Oficial](https://www.kali.org/)
 - [Medusa — Documentação](http://www.foofus.net/jmk/medusa/medusa.html)
