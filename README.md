@@ -4,13 +4,14 @@ realizando o projeto de simulação de brute force usando KaliLinux e Medusa.
 
  # Ataque de Força Bruta com Medusa e Kali Linux
 
-> Projeto prático de auditoria de segurança — Desafio de Projeto DIO.
+> Projeto prático de auditoria de segurança
+>  Desafio de Projeto DIO.
 > Simulação de ataques de força bruta em FTP, formulário Web e SMB, com análise de detecção e mitigação.
 
 
 ## 🎯 Objetivo
 
-Este projeto demonstra, na prática, como funciona um ataque de força bruta e como se defender dele. Usando o Kali Linux e a ferramenta Medusa em um ambiente controlado, simulei tentativas de quebra de senha em três serviços comuns — **FTP, um formulário web de login e SMB** — para entender o passo a passo de um atacante e, a partir daí, propor medidas de mitigação.
+Este projeto demonstra, na prática, como funciona um ataque de força bruta e como se defender dele. Usando o Kali Linux e a ferramenta Medusa em um ambiente controlado, simulei tentativas de quebra de senha em três serviços comuns  **FTP, um formulário web de login e SMB** — para entender o passo a passo de um atacante e, a partir daí, propor medidas de mitigação.
 
 Mais do que "invadir", meu foco foi enxergar o outro lado: que rastros esse ataque deixa nos logs e o que uma empresa precisa fazer para não ser uma vítima fácil.
 
@@ -48,14 +49,14 @@ A força bruta não acontece sozinha: antes dela, é preciso descobrir *quem* at
 
 # Reconhecimento, Varredura e Enumeração
 
-1. Reconhecimento (OSINT) — levantei e-mails e subdomínios do alvo, que viram minha lista de usuários:
+1. Reconhecimento (OSINT): levantei e-mails e subdomínios do alvo, que viram minha lista de usuários:
 
 ​```bash
 theHarvester -d empresatransportelab.com -b all
 ​```
 Os nomes antes do `@` (gerson, suporte, administrator, msfadmin...) formaram a base da minha `users.txt`.
 
-2. Varredura (Nmap) — primeiro descobri os hosts vivos, depois os serviços:
+2. Varredura (Nmap): primeiro descobri os hosts vivos, depois os serviços:
 
 ​bash
 nmap -sn 192.168.56.0/24          # descobre hosts vivos (ping scan, sem portas)
@@ -66,7 +67,7 @@ Aqui está a diferença-chave: o `-sn` só responde "a máquina está ativa?". O
 
 O scan revelou no `appserver01`: FTP (21), SSH (22), HTTP (80) e SMB (139/445) — e apontou o FTP (vsftpd) como vulnerável.
 
-3. Enumeração (enum4linux) — listei os usuários válidos do SMB:
+3. Enumeração (enum4linux): listei os usuários válidos do SMB:
 
 ​bash
 enum4linux 192.168.56.101
