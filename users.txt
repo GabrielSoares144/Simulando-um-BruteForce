@@ -1,0 +1,6 @@
+root
+admin
+msfadmin
+gerson
+administrador
+gabriel

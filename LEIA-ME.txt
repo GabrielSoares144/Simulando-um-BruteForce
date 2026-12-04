@@ -1,0 +1,11 @@
+Coloque aqui os seus prints de tela (evidências visuais).
+
+Sugestão de nomes, na ordem do README:
+  01-nmap-scan.png          -> resultado do nmap -sV / --script vuln
+  02-enum4linux-usuarios.png-> lista de usuarios do SMB
+  03-medusa-ftp.png         -> ACCOUNT FOUND do Medusa no FTP
+  04-medusa-smb.png         -> ACCOUNT FOUND do Medusa no SMB
+  05-hydra-web.png          -> senha encontrada no formulario web
+  06-authlog-evidencia.png  -> trecho do /var/log/auth.log
+
+Depois de adicionar os prints, pode apagar este arquivo.
