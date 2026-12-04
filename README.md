@@ -9,14 +9,14 @@ realizando o projeto de simulação de brute force usando KaliLinux e Medusa.
 > Simulação de ataques de força bruta em FTP, formulário Web e SMB, com análise de detecção e mitigação.
 
 
-## 🎯 Objetivo
+## Objetivo
 
-Este projeto demonstra, na prática, como funciona um ataque de força bruta e como se defender dele. Usando o Kali Linux e a ferramenta Medusa em um ambiente controlado, simulei tentativas de quebra de senha em três serviços comuns  **FTP, um formulário web de login e SMB** — para entender o passo a passo de um atacante e, a partir daí, propor medidas de mitigação.
+Este projeto demonstra, na prática, como funciona um ataque de força bruta e como se defender dele. Usando o Kali Linux e a ferramenta Medusa em um ambiente controlado, simulei tentativas de quebra de senha em três serviços comuns  **FTP, um formulário web de login e SMB**  para entender o passo a passo de um atacante e, a partir daí, propor medidas de mitigação.
 
 Mais do que "invadir", meu foco foi enxergar o outro lado: que rastros esse ataque deixa nos logs e o que uma empresa precisa fazer para não ser uma vítima fácil.
 
 
-## 🧪 Ambiente Utilizado
+##  Ambiente Utilizado
 
 Como eu não pude usar o VirtualBox, adaptei o desafio e utilizei um "simulador de laboratório de pentest offline", que reproduz uma rede e os serviços vulneráveis sem tocar em nenhuma rede real. A estrutura foi:
 
@@ -52,7 +52,7 @@ A força bruta não acontece sozinha: antes dela, é preciso descobrir *quem* at
 1. Reconhecimento (OSINT): levantei e-mails e subdomínios do alvo, que viram minha lista de usuários:
 
 ​```bash
-theHarvester -d empresatransportelab.com -b all
+theHarvester -d planaltolab.com -b all
 ​```
 Os nomes antes do `@` (gerson, suporte, administrator, msfadmin...) formaram a base da minha `users.txt`.
 
@@ -117,7 +117,7 @@ hydra -l admin -P custom.txt 192.168.56.103 http-post-form "/login.php:user=^USE
 ​
 Resultado:
 ​
-[80][http-post-form] host: 192.168.56.103   login: admin   password: onibus
+[80][http-post-form] host: 192.168.56.103   login: admin   password: planalto
 ​
 
 # Validação de Acesso
